@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ChatApp</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ChatApp.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    @if (User.Identity.IsAuthenticated)
+    {
+        <div class="container-sm|md|lg|xl|xxl">
+            <aside class="d-flex flex-sm-column justify-content-between col-12 col-sm-1 hl position-fixed bg-success z-1">
+                <a class="btn text-light d-sm-flex flex-column align-items-center fsw flex-grow-1 justify-content-center" asp-area="" asp-controller="Friend" asp-action="Chats">
+                    <i class="fa-solid fa-comments"></i>
+                </a>
+                <a class="btn text-light d-sm-flex flex-column align-items-center fsw flex-grow-1 justify-content-center" asp-area="" asp-controller="Home" asp-action="Index">
+                    Home
+                </a>
+                <a class="btn text-light d-sm-flex flex-column align-items-center fsw flex-grow-1 justify-content-center" asp-area="" asp-controller="Group" asp-action="Groups">
+                    <i class="fa-solid fa-users-line"></i>
+                    <span class="d-none d-sm-block">Groups</span>
+                </a>
+                <a class="btn text-light d-sm-flex flex-column align-items-center fsw flex-grow-1 justify-content-center" asp-area="" asp-controller="Friend" asp-action="Index">
+                    <i class="fa-solid fa-user-group"></i>
+                    <span class="d-none d-sm-block">Friends</span>
+                </a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a class="btn text-light d-sm-flex flex-column align-items-center fsw flex-grow-1 justify-content-center" asp-area="" asp-controller="Role" asp-action="AddRole">
+                        AddRole
+                    </a>
+                }
+                <a class="btn text-light d-sm-flex flex-column align-items-center fsw flex-grow-1 justify-content-center" asp-area="" asp-controller="Account" asp-action="Logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span class="d-none d-sm-block">Logout</span>
+                </a>
+            </aside>
+
+        
+        <main role="main" class="col-12 coll-sm-11">
+            <div class="container pt-5 pt-sm-0 py-sm-3 ps-2 ps-sm-5">@RenderBody()</div>
+        </main>
+         @* <partial name="_NavPartial" /> *@
+    </div>
+    }
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/js/all.min.js" integrity="sha512-gBYquPLlR76UWqCwD06/xwal4so02RjIR0oyG1TIhSGwmBTRrIkQbaPehPF8iwuY9jFikDHMGEelt0DtY7jtvQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,51 @@
+﻿@model IEnumerable<ChatApp.Models.Group>
+
+@{
+    ViewData["Title"] = "Groups";
+}
+@if (Model.Any())
+{
+    <h1 class="fsw">Groups</h1>
+
+    <p class="w-25 d-flex justify-content-evenly align-items-center">
+        <a class="btn btn-primary fsmsg" asp-action="Create">Create New</a>
+        <a class="btn btn-info fsmsg" asp-action="Join">Join</a>
+    </p>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Name)
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Name)
+                    </td>
+                    <td>
+                        <a class="btn btn-light fsmsg" asp-controller="Chat" asp-action="Group" asp-route-joinId="@item.JoinId">@item.Name</a>
+                        <a class="btn btn-danger fsmsg" asp-action="DeleteGroups" asp-route-Id="@item.Id"><i class="fa-solid fa-trash"></i></a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+}
+else{
+    <div class="container d-flex justify-content-center align-items-center" style="height:75vh;">
+        <div class="row text-center">
+            <div class="col-12 mb-3">
+                <a class="btn btn-primary fsmsg" asp-action="Create">Create New</a>
+            </div>
+            <div class="col-12">
+                <a class="btn btn-info fsmsg" asp-action="Join">Join</a>
+            </div>
+        </div>
+    </div>
+}

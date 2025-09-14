@@ -1,0 +1,105 @@
+﻿@model ChatApp.ViewModels.MsgsViewModel
+@{
+    ViewData["Title"] = "ChatHome";
+}
+
+<div id="view" class="container">
+   @* @foreach (Message item in Model.Messages)
+    {
+    <p class="@(item.UserId== Model.AppUser.Id ? "bg-primary text-white p-2 rounded" : "bg-light text-dark p-2 rounded")">
+        @item.Content
+    </p>
+    }  *@
+
+</div>
+<div class="position-relative end-0">
+    <input type="text" name="message" id="txt"/>
+    <input type="button" name="btn" value=">" onclick="Send('@Model.Friend.UserName')" />
+
+</div>
+
+@section Scripts {
+    <script src="~/microsoft/signalr/dist/browser/signalr.js"></script>
+    <script>
+            // connection
+            let con=new signalR.HubConnectionBuilder().withUrl("/chatHub").build();
+            // start con
+            con.start();
+            // define call
+            // let isOnline;
+             const currentUser = "@Model.Friend.UserName"; // Razor هيكتب اسم اليوزر هنا
+             // const msg = document.createElement("p");
+             // const message = ($("#txt").val()).trim();
+
+             //    fetch("/User/OnLine", {
+             //        method: "POST",
+             //        headers: {
+             //            "Content-Type": "application/x-www-form-urlencoded"
+             //        },
+             //        body: `username=${encodeURIComponent(currentUser)}`
+             //        })
+             //        .then(response => response.json())
+             //        .then(result => {
+             //            isOnline = result;
+             //            console.log(isOnline);
+             //        })
+             //        .catch(error => console.error("Error:", error));
+
+             //    if(isOnline===true){
+
+                    con.on("sendmsg",function(n,m){
+
+                        // لو الرسالة من نفس المستخدم -> لون مختلف
+                        const msg = document.createElement("p");
+                                const cssClass = "bg-dark text-light p-2 rounded";
+
+                                msg.className = cssClass;
+                                msg.textContent = `${n}: ${m}`;
+
+                            $("#view").append(msg);
+                    });
+
+
+                // }else if(isOnline===false &&message.length > 0){
+                    // const cssClass = "bg-ligth text-dark p-2 rounded";
+                    // msg.className = cssClass;
+                    //      msg.textContent = message;
+                    //    $("#view").append(msg);
+                // }
+
+            // call in app
+        function Send(username)
+        {
+            const message= $("#txt").val();
+            // if(isOnline==true){
+            con.invoke("send",username,message)
+           $("#txt").val("");
+            // fetch("/User/send",{
+            //        method: "POST",
+            //        headers: {
+            //            "Content-Type": "application/x-www-form-urlencoded"
+            //        },
+            //            body: `username=${encodeURIComponent(username)}&msg=${encodeURIComponent(message)}`
+            //    });
+
+            // }else if(isOnline==false && message.length > 0){
+               // fetch("/User/Save",{
+               //     method: "POST",
+               //     headers: {
+               //         "Content-Type": "application/x-www-form-urlencoded"
+               //     },
+               //         body: `username=${encodeURIComponent(username)}&msg=${encodeURIComponent(message)}`
+               // });
+            // }
+        }
+        // function joingroup()
+        // {
+        //     con.invoke("joingroup",$("#gtxt").val(),nam)
+        // }
+        // function sendtogroup()
+        // {
+        //     con.invoke("sendToGroup",nam,$("#txt").val(),$("#gtxt").val())
+        // }
+    </script>
+}
+

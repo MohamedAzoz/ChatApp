@@ -1,0 +1,68 @@
+﻿@model ChatApp.ViewModels.GroupsViewModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<div class="row">
+    <div class="col-md-12 mt-3 mt-sm-5">
+        <form asp-action="Create" class="form form-control m-auto w-75 bg-light d-grid gap-2">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" onclick="Send()" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a class="btn btn-dark" asp-action="Groups">Back to List</a>
+</div>
+@if (ViewBag.JoinId!=null)
+{
+    <div class="w-50 mx-auto my-4 p-2 rounded d-flex flex-column justify-content-evenly align-items-center bg-secondary">
+        <div class="w-100 d-flex justify-content-evenly align-items-center">
+            <p class="bg-light my-auto p-2 fs-6 text-black text-wrap">@ViewBag.JoinId</p>
+            <button class="btn btn-primary fs-6" onclick="copy('@ViewBag.JoinId')">Copy</button>
+        </div>
+        <div id="divcopy" class="w-100 d-flex justify-content-evenly align-items-center mt-2">
+
+        </div>
+    </div>
+
+}
+
+@section Scripts {
+    <script src="~/microsoft/signalr/dist/browser/signalr.js"></script>
+    <script>
+
+        let con = new signalR.HubConnectionBuilder().withUrl("/chat").build();
+
+        con.start().catch(err => console.error(err));
+
+        function Send() {
+          const name = $("#Name").val().trim();
+          if (!name) return;
+          con.invoke("addgroup", name).catch(err => console.error(err));
+          // $("#Name").val("");
+        }
+        function copy(id){
+            navigator.clipboard.writeText(id)
+            .then(() => {
+              $("#divcopy").append("<p class='alert alert-info fs-6'>Copy Link Successfully!</p>");
+                
+            })
+            .catch(err => {
+              $("#divcopy").append("<p class='alert alert-danger fs-6'>Copy Link Not Successfully!</p>");
+            });
+        }
+    </script>
+
+}
+
+

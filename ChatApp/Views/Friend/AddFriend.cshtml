@@ -1,0 +1,36 @@
+﻿@model ChatApp.ViewModels.FriendVM
+
+@{
+    ViewData["Title"] = "AddFriend";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <form asp-action="AddFriend" class="form form-control m-auto w-50 bg-light d-grid gap-2">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="UserName" class="control-label"></label>
+                <input asp-for="UserName" class="form-control" />
+                <span asp-validation-for="UserName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PhoneNumber" class="control-label"></label>
+                <input asp-for="PhoneNumber" class="form-control" />
+                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Add Friend" class="btn btn-primary fsmsg" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a class="btn btn-dark fsmsg" asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

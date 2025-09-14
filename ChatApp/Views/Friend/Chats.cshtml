@@ -1,0 +1,37 @@
+﻿@model IEnumerable<ChatApp.Models.Friend>
+
+@{
+    ViewData["Title"] = "Chats";
+}
+
+<h1 class="h1w">Chats</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th class="fsmsg">
+                @Html.DisplayNameFor(model => model.UserName)
+            </th>
+            <th class="fsmsg">
+                @Html.DisplayNameFor(model => model.PhoneNumber)
+            </th>
+            <th class="fsmsg"></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+                <td class="fsmsg">
+                @Html.DisplayFor(modelItem => item.UserName)
+            </td>
+                <td class="fsmsg">
+                @Html.DisplayFor(modelItem => item.PhoneNumber)
+            </td>
+                <td class="fsmsg">
+                    @* <a class="btn btn-danger fsmsg" asp-action="Delete" asp-route-Id="@item.Id"><i class="fa-solid fa-trash"></i></a> *@
+                    <a class="btn btn-info" asp-controller="Chat" asp-action="Index" asp-route-id="@item.Id">@item.UserName</a>
+                </td>
+        </tr>
+}
+    </tbody>
+</table>

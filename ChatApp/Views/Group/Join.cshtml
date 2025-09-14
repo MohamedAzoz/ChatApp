@@ -1,0 +1,44 @@
+﻿@model ChatApp.ViewModels.JoinGroupVM
+
+@{
+    ViewData["Title"] = "Join";
+}
+
+<div class="row">
+    <div class="col-md-12 mt-3 mt-sm-5">
+        <form asp-action="Join" class="form form-control m-auto w-75 bg-light d-grid gap-2">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="JoinId" class="control-label"></label>
+                <input asp-for="JoinId" class="form-control" />
+                <span asp-validation-for="JoinId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Join" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a class="btn btn-dark" asp-action="Index">Back to List</a>
+</div>
+
+
+@section Scripts {
+    <script src="~/microsoft/signalr/dist/browser/signalr.js"></script>
+    <script>
+
+        let con = new signalR.HubConnectionBuilder().withUrl("/chat").build();
+
+        con.start().catch(err => console.error(err));
+
+        function Send() {
+          const name = $("#JoinId").val().trim();
+          if (!name) return;
+          con.invoke("joingroup",name).catch(err => console.error(err));
+          // $("#Name").val("");
+        }
+    </script>
+
+}

@@ -1,0 +1,85 @@
+﻿@model ChatApp.ViewModels.MsgsViewModel
+@{
+    ViewData["Title"] = "Index";
+}
+
+<div class="container vh-100">
+    <div class="d-flex flex-column position-sticky top-0 start-0 bg-white border-top p-2 shadow m-auto width">
+        <p id ="online" class="align-self-center">@Model.Friend.UserName</p>
+    </div>
+<div id="view" class="container d-flex flex-column mt-3">
+   @foreach (var msg in Model.Messages)
+    {
+        <p style="background-color:grey;" class="align-self-center shadow-sm fsdate text-white p-2 rounded text-break">@((msg.Key.ToString("d")))</p>
+        @foreach (Message item in msg)
+        {
+                <p class="@(item.UserId == Model.AppUser.Id ? "align-self-start shadow-sm d-flex flex-column fsmsg text-dark p-2 rounded text-break" : "align-self-end shadow-sm d-flex flex-column bg-light fsmsg text-dark p-2 rounded text-break")" style="background:hsl(111, 91%, 91%); max-width: 75%;">
+                    @item.Content<small class="align-self-start date fw-lighter">@item.Created.ToString("t")</small>
+                </p>
+        }
+    }
+
+</div>
+    <div class="position-sticky bottom-0 start-0 bg-white border-top p-2 shadow m-auto width">
+        <div class="input-group">
+            <input type="text" class="form-control" name="message" id="txt" aria-describedby="button-addon2">
+            <button class="btn btn-outline-secondary" type="button" id="button-addon2" name="btn" onclick="Send()">
+                <i class="fa-solid fa-location-arrow"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/microsoft/signalr/dist/browser/signalr.js"></script>
+    <script>
+       
+        let con = new signalR.HubConnectionBuilder().withUrl("/chat").build();
+
+        con.start().catch(err => console.error(err));
+
+        const currentUser = "@Model.Friend.UserName";
+
+         function scrollToBottom() {
+            let view = document.getElementById("view");
+            window.scrollTo(0,view.scrollHeight);
+        }
+        // رسالة المرسل (أنا)
+         let online=document.getElementById("online");
+        con.on("onlinemeber", function(s) {
+            if(s===true){
+                online.style.backgroundColor="#00cc00";
+                online.style.padding="0.4vw";
+                online.style.borderRadius="0.4vw";
+            }else{
+                online.style.backgroundColor="white";
+            }
+        });
+
+        con.on("usermsg", function(m,d) {
+          $("#view").append(`<p style="background:hsl(111, 91%, 91%); max-width: 75%;" class="align-self-start shadow-sm d-flex flex-column fsmsg text-dark p-2 rounded text-break">${m} <span class="align-self-start date fw-lighter">${d}</span></p>`);
+            scrollToBottom();
+        });
+
+        // رسالة المستقبل (الطرف الآخر)
+        con.on("sendmsg", function(m,d) {
+          $("#view").append(`<p style="max-width: 75%;" class="align-self-end shadow-sm d-flex flex-column bg-light fsmsg text-dark p-2 rounded text-break">${m}<span class="align-self-start date fw-lighter">${d}</span></p>`);
+            scrollToBottom();
+        });
+
+        setInterval(()=>{
+            con.invoke("online",'@Model.Friend.UserName');
+        },100);
+
+        function Send() {
+          const message = $("#txt").val().trim();
+          if (!message) return;
+          con.invoke("send", currentUser, message).catch(err => console.error(err));
+          $("#txt").val("");
+        }
+        scrollToBottom();
+
+    </script>
+
+}
