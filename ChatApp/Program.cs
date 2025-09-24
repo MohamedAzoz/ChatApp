@@ -1,3 +1,4 @@
+using ChatApp.Automapper;
 using ChatApp.Context;
 using ChatApp.Hubs;
 using ChatApp.Interfaces;
@@ -23,6 +24,8 @@ namespace ChatApp
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("Connection"));
             });
+
+            builder.Services.AddAutoMapper(typeof(AutomapperProfile));
 
             builder.Services.AddScoped(typeof(IGenericRepository<>),typeof(GenericRepository<>));
             builder.Services.AddScoped<IConnectionsUserRepository, ConnectionsUserRepository>();

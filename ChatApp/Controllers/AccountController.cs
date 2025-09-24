@@ -1,4 +1,5 @@
-﻿using ChatApp.Interfaces;
+﻿using AutoMapper;
+using ChatApp.Interfaces;
 using ChatApp.Models;
 using ChatApp.ViewModels;
 using Microsoft.AspNetCore.Identity;
@@ -11,16 +12,18 @@ namespace ChatApp.Controllers
             private SignInManager<AppUser> signInManager;
             private UserManager<AppUser> userManager;
         private readonly IUnitOfWork unitOfWork;
+        private readonly IMapper mapper;
 
         public AccountController(
             SignInManager<AppUser> _signInManager
             , UserManager<AppUser> _userManager,
-            IUnitOfWork unitOfWork
+            IUnitOfWork unitOfWork, IMapper mapper
                 )
             {
                 this.signInManager = _signInManager;
                 this.userManager = _userManager;
             this.unitOfWork = unitOfWork;
+            this.mapper = mapper;
         }
 
         public IActionResult CheckPhoneNumber(string PhoneNumber)
@@ -47,11 +50,12 @@ namespace ChatApp.Controllers
                 if (ModelState.IsValid)
                 {
 
-                    AppUser appUser = new AppUser();
-                    appUser.Email = model.Email;
-                    appUser.UserName = model.UserName;
-                    appUser.PasswordHash = model.Password;
-                    appUser.PhoneNumber=model.PhoneNumber;
+                AppUser appUser = mapper.Map<AppUser>(model);
+                    //new AppUser();
+                    //appUser.Email = model.Email;
+                    //appUser.UserName = model.UserName;
+                    //appUser.PasswordHash = model.Password;
+                    //appUser.PhoneNumber=model.PhoneNumber;
 
                     //ConnectionsUser connectionsUser = new ConnectionsUser() 
                     //                        { UserId=appUser.Id, ConnectionId=""};

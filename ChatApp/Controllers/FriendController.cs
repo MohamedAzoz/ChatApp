@@ -1,4 +1,5 @@
-﻿using ChatApp.Interfaces;
+﻿using AutoMapper;
+using ChatApp.Interfaces;
 using ChatApp.Models;
 using ChatApp.ViewModels;
 using Microsoft.AspNetCore.Mvc;
@@ -8,9 +9,12 @@ namespace ChatApp.Controllers
     public class FriendController : Controller
     {
         private readonly IUnitOfWork unitOfWork;
-        public FriendController(IUnitOfWork _unitOfWork)
+        private readonly IMapper mapper;
+
+        public FriendController(IUnitOfWork _unitOfWork,IMapper mapper)
         {
             unitOfWork = _unitOfWork;
+            this.mapper = mapper;
         }
 
         // Custome Validation in Client Side when use 3 lib Jquery inside view to use this Method
@@ -62,9 +66,10 @@ namespace ChatApp.Controllers
         {
             if (ModelState.IsValid)
             {
-                Friend friend = new Friend();
-                friend.PhoneNumber = friendVM.PhoneNumber;
-                friend.UserName = friendVM.UserName;
+                Friend friend = mapper.Map<Friend>(friendVM);
+                    //new Friend();
+                //friend.PhoneNumber = friendVM.PhoneNumber;
+                //friend.UserName = friendVM.UserName;
                 friend.UserId = unitOfWork.Users.GetCerrentUser().Id;
                 unitOfWork.Friends.Add(friend);
                 var num = unitOfWork.Compelete();
